@@ -1,0 +1,43 @@
+action_endpoint:
+  actions_module: "actions"
+
+# nlg模块
+nlg:
+  type: rephrase # nlg模块配置为重述模型类型
+  # reshape_all: true # 重述所有响应。如要排除某些response，可在其metadata中添加rephrase: False
+  llm:
+#    model_group: qwen3-32b
+    model_group: Qwen3-8B-sft-rasa
+
+# 模型组
+model_groups:
+  # 配置qwen3-32b模型用来蒸馏
+#  - id: qwen3-32b
+#    models:
+#      - provider: self-hosted
+#        model: qwen3-32b
+#        api_base: ${TONGYI_BASE_URL}
+#        api_key: ${TONGYI_API_KEY}
+#        enable_thinking: false
+
+  # 使用专门蒸馏过的模型，用来做意图识别、实体抽取
+  - id: Qwen3-8B-sft-rasa
+    models:
+      - provider: self-hosted
+        model: Qwen3-8B-sft-rasa
+        api_base: ${QWEN_SFT_URL}
+        enable_thinking: false
+
+  # 配置嵌入模型用来在GraphRAG当中进行词嵌入
+  - id: embedding_models
+    models:
+      - model: bge-base-zh-v1.5
+        api_base: ${BGE_BASE_URL}
+        api_key: ${TONGYI_API_KEY}
+
+# neo4j连接配置
+vector_store:
+  neo4j_url: "neo4j://127.0.0.1"
+  neo4j_auth:
+    - neo4j
+    - '12345678'

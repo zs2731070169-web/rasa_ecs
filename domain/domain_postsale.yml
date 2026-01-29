@@ -1,0 +1,37 @@
+version: "3.1"
+
+slots:
+
+  # 商品id（可以选多个）
+  order_detail_ids:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 售后类型
+  postsale_type:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 售后原因
+  postsale_reason:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 填写其他售后原因
+  other_postsale_reason:
+    type: text
+    mappings:
+      - type: from_llm
+
+responses:
+  utter_ask_other_postsale_reason:
+    - text: "请填写商品的其他原因"
+
+actions:
+  - action_ask_order_detail_ids
+  - action_ask_postsale_type
+  - action_ask_postsale_reason
+  - action_commit_postsale

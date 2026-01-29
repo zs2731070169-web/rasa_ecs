@@ -1,0 +1,146 @@
+test_cases:
+  - test_case: lgwebHtTWyrL4K-jAAAD
+    steps:
+    - user: "查询订单"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ordf789673f6c194738)"
+    - bot: "- [已签收] **订单ID**:ordf789673f6c194738\n  - 创建时间:: 2026-01-13 14:18:31\n  - 支付时间:: 2026-01-13 14:22:13\n  - 签收时间:: 2026-01-14 06:53:27\n  - 完成时间:: \n- **订单明细**:\n  - 冷冻牛排套餐 × 1 |                 128.00 - 74.99 = 53.01\n- **合计**: 128.0 - 74.99 = 53.01\n- **收货信息**:\n  - 收货人: 李秀华\n  - 联系电话: 15268702903\n  - 收货地址: 黑龙江省                鹤岗市                工农区                潜江路L座\n- **最近物流信息**:\n  - 2026-01-14 06:53:26 黑龙江省鹤岗市工农区潜江路L座 已签收"
+
+  - test_case: uJ7HBYU6RBQfP129AAAF
+    steps:
+    - user: "查询物流"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=orda42a3f375f984251)"
+    - bot: "- **订单ID**：orda42a3f375f984251\n  - 婴儿睡袋 × 3\n- **物流ID**：lgtd30677efcfdd4a39\n- **物流信息**\n  - 2026-01-07 09:02:28 内蒙古自治区赤峰市敖汉旗 已揽收"
+
+  - test_case: NDpTvJDPiNyrCCKIAAAH
+    steps:
+    - user: "查询物流公司"
+    - bot: "快递公司列表:\n- 中通\n- 圆通\n- 申通\n- 邮政\n- 韵达\n- 顺丰"
+
+  - test_case: -nN8x4Nq1jY9EaRTAAAJ
+    steps:
+    - user: "我要申请售后"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ordf789673f6c194738)"
+    - bot: "- [已签收] **订单ID**:ordf789673f6c194738\n  - 创建时间:: 2026-01-13 14:18:31\n  - 支付时间:: 2026-01-13 14:22:13\n  - 签收时间:: 2026-01-14 06:53:27\n  - 完成时间:: \n- **订单明细**:\n  - 冷冻牛排套餐 × 1 |                 128.00 - 74.99 = 53.01\n- **合计**: 128.0 - 74.99 = 53.01\n- **收货信息**:\n  - 收货人: 李秀华\n  - 联系电话: 15268702903\n  - 收货地址: 黑龙江省                鹤岗市                工农区                潜江路L座\n- **最近物流信息**:\n  - 2026-01-14 06:53:26 黑龙江省鹤岗市工农区潜江路L座 已签收"
+    - bot: "该订单下可以售后的商品有："
+    - user: "/SetSlots(order_detail_ids=orddeeff085f15444eee)"
+    - bot: "- orddeeff085f15444eee                 - 冷冻牛排套餐 × 1                 - 128.00-74.99=53.01                   请选择售后类型"
+    - user: "/SetSlots(postsale_type=退货)"
+    - bot: "- orddeeff085f15444eee             - 冷冻牛排套餐 × 1             - 128.00-74.99=53.01               请选择售后类型"
+    - user: "/SetSlots(postsale_reason=口感与预期不符)"
+    - bot: "您的退货申请已提交，审核结果将在48小时内通知您"
+
+  - test_case: EHdBlC41o0xnTtBRAAAL
+    steps:
+    - user: "我买的商品有问题"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=orda6d5efcb1c274ffd)"
+    - bot: "- [已签收] **订单ID**:orda6d5efcb1c274ffd\n  - 创建时间:: 2026-01-08 04:49:11\n  - 支付时间:: 2026-01-08 04:49:13\n  - 签收时间:: 2026-01-09 01:30:37\n  - 完成时间:: \n- **订单明细**:\n  - 婴儿睡袋 × 1 |                 89.00 - 18.35 = 70.65\n  - 羊毛混纺大衣 × 2 |                 998.00 - 729.47 = 268.53\n- **合计**: 1087.0 - 747.82 = 339.17999999999995\n- **收货信息**:\n  - 收货人: 李秀华\n  - 联系电话: 15268702903\n  - 收货地址: 黑龙江省                鹤岗市                工农区                潜江路L座\n- **最近物流信息**:\n  - 2026-01-09 01:30:36 黑龙江省鹤岗市工农区潜江路L座 已签收"
+    - bot: "该订单下可以售后的商品有："
+    - user: "/SetSlots(order_detail_ids=ordd96f21265bc6d4153&ordde4efd227921941a3)"
+    - bot: "- ordd96f21265bc6d4153                 - 婴儿睡袋 × 1                 - 89.00-18.35=70.65                   请选择售后类型"
+    - user: "/SetSlots(postsale_type=换货)"
+    - bot: "- ordd96f21265bc6d4153             - 婴儿睡袋 × 1             - 89.00-18.35=70.65               请选择售后类型"
+    - user: "/SetSlots(postsale_reason=other)"
+    - utter: utter_ask_other_postsale_reason
+    - user: "我不满意"
+    - bot: "您的换货申请已提交，审核结果将在48小时内通知您"
+    - bot: "- ordde4efd227921941a3                 - 羊毛混纺大衣 × 2                 - 998.00-729.47=268.53                   请选择售后类型"
+    - user: "/SetSlots(postsale_type=退款)"
+    - bot: "- ordde4efd227921941a3             - 羊毛混纺大衣 × 2             - 998.00-729.47=268.53               请选择售后类型"
+    - user: "/SetSlots(postsale_reason=商品破损/丢失)"
+    - bot: "您的退款申请已提交，审核结果将在48小时内通知您"
+
+  - test_case: w1OwYU9nwedGSw7yAAAP
+    steps:
+    - user: "我要找售后"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ordeef036c2bdf3496b)"
+    - bot: "- [已签收] **订单ID**:ordeef036c2bdf3496b\n  - 创建时间:: 2026-01-04 23:40:00\n  - 支付时间:: 2026-01-04 23:42:22\n  - 签收时间:: 2026-01-05 14:13:11\n  - 完成时间:: \n- **订单明细**:\n  - 婴儿奶粉 × 4 |                 1192.00 - 16.91 = 1175.09\n- **合计**: 1192.0 - 16.91 = 1175.09\n- **收货信息**:\n  - 收货人: 李秀华\n  - 联系电话: 15268702903\n  - 收货地址: 黑龙江省                鹤岗市                工农区                潜江路L座\n- **最近物流信息**:\n  - 2026-01-05 14:13:11 黑龙江省鹤岗市工农区潜江路L座 已签收"
+    - bot: "该订单下可以售后的商品有："
+    - user: "/SetSlots(order_detail_ids=orddb14d17e464d44dd1)"
+    - bot: "- orddb14d17e464d44dd1                 - 婴儿奶粉 × 4                 - 1192.00-16.91=1175.09                   请选择售后类型"
+    - user: "/SetSlots(postsale_type=false)"
+
+  - test_case: fl7Y-DFvSkHpzNfUAAAR
+    steps:
+    - user: "我要修改订单收货地址"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ord2a5b20ae22cc46d1)"
+    - bot: "- [待发货] **订单ID**:ord2a5b20ae22cc46d1\n  - 创建时间:: 2026-01-13 09:11:40\n  - 支付时间:: 2026-01-13 09:18:50\n  - 签收时间:: \n  - 完成时间:: \n- **订单明细**:\n  - 有机茶叶100g × 1 |                 89.00 - 38.08 = 50.92\n- **合计**: 89.0 - 38.08 = 50.92\n- **收货信息**:\n  - 收货人: 李秀华\n  - 联系电话: 15268702903\n  - 收货地址: 黑龙江省                鹤岗市                工农区                潜江路L座"
+    - bot: "请选择现有的收货信息，或修改并新建收货信息"
+    - user: "/SetSlots(receive_id=rec7fc90c16ab4340bd)"
+    - bot: "- 收货人姓名：李四\n- 联系电话：17707231482\n- 收货省份：上海\n- 收货城市：上海市\n- 收货城区：虹口区\n- 收货地址：幸福路200号"
+    - bot: "请确认收货信息"
+    - user: "/SetSlots(set_receive_info=true)"
+    - bot: "收货信息已修改"
+
+  - test_case: bKLTD_o_46Dlf7DmAAAT
+    steps:
+    - user: "我要修改订单收货地址"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ord2a5b20ae22cc46d1)"
+    - bot: "- [待发货] **订单ID**:ord2a5b20ae22cc46d1\n  - 创建时间:: 2026-01-13 09:11:40\n  - 支付时间:: 2026-01-13 09:18:50\n  - 签收时间:: \n  - 完成时间:: \n- **订单明细**:\n  - 有机茶叶100g × 1 |                 89.00 - 38.08 = 50.92\n- **合计**: 89.0 - 38.08 = 50.92\n- **收货信息**:\n  - 收货人: 李四\n  - 联系电话: 17707231482\n  - 收货地址: 上海                上海市                虹口区                幸福路200号"
+    - bot: "请选择现有的收货信息，或修改并新建收货信息"
+    - user: "/SetSlots(receive_id=modify)"
+    - utter: utter_ask_modify_content
+    - user: "/SetSlots(modify_content=收货人姓名)"
+    - utter: utter_ask_receiver_name
+    - user: "张三"
+    - utter: utter_ask_if_modify_continue
+    - user: "/SetSlots(if_modify_continue=true)"
+    - utter: utter_ask_modify_content
+    - user: "/SetSlots(modify_content=收货人电话)"
+    - utter: utter_ask_receiver_phone
+    - user: "17707231488"
+    - utter: utter_ask_if_modify_continue
+    - user: "/SetSlots(if_modify_continue=false)"
+    - bot: "- 收货人姓名：张三\n- 联系电话：17707231488\n- 收货省份：上海\n- 收货城市：上海市\n- 收货城区：虹口区\n- 收货地址：幸福路200号"
+    - bot: "请确认收货信息"
+    - user: "/SetSlots(set_receive_info=true)"
+    - bot: "收货信息已修改"
+
+  - test_case: RVDjtO38y7fMHy2pAAAV
+    steps:
+    - user: "我要修改收货信息"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ord2a5b20ae22cc46d1)"
+    - bot: "- [待发货] **订单ID**:ord2a5b20ae22cc46d1\n  - 创建时间:: 2026-01-13 09:11:40\n  - 支付时间:: 2026-01-13 09:18:50\n  - 签收时间:: \n  - 完成时间:: \n- **订单明细**:\n  - 有机茶叶100g × 1 |                 89.00 - 38.08 = 50.92\n- **合计**: 89.0 - 38.08 = 50.92\n- **收货信息**:\n  - 收货人: 张三\n  - 联系电话: 17707231488\n  - 收货地址: 上海                上海市                虹口区                幸福路200号"
+    - bot: "请选择现有的收货信息，或修改并新建收货信息"
+    - user: "/SetSlots(receive_id=recfc937a7f0a894918)"
+    - bot: "- 收货人姓名：李秀华\n- 联系电话：15268702903\n- 收货省份：黑龙江省\n- 收货城市：鹤岗市\n- 收货城区：工农区\n- 收货地址：潜江路L座"
+    - bot: "请确认收货信息"
+    - user: "/SetSlots(set_receive_info=false)"
+
+  - test_case: 5eQXgTLbLJm8LhO4AAAX
+    steps:
+    - user: "我要投诉"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=orda6d5efcb1c274ffd)"
+    - bot: "- **订单ID**：orda6d5efcb1c274ffd\n  - 婴儿睡袋 × 1\n  - 羊毛混纺大衣 × 2\n- **物流ID**：lgtab7be4f5264549cd\n- **物流信息**\n  - 2026-01-08 13:02:40 江苏省泰州市泰兴市 已揽收\n  - 2026-01-08 13:24:50 离开 江苏省泰州市泰兴市，发往 新疆维吾尔自治区巴音郭楞蒙古自治州\n  - 2026-01-08 15:56:59 到达 新疆维吾尔自治区巴音郭楞蒙古自治州\n  - 2026-01-08 16:34:54 离开 新疆维吾尔自治区巴音郭楞蒙古自治州，发往 黑龙江省鹤岗市\n  - 2026-01-08 21:51:19 到达 黑龙江省鹤岗市工农区\n  - 2026-01-09 00:35:51 黑龙江省鹤岗市工农区潜江路L座 郑小红15348061410 派送中\n  - 2026-01-09 01:30:36 黑龙江省鹤岗市工农区潜江路L座 已签收"
+    - bot: "请选择要反馈的问题"
+    - user: "/SetSlots(logistics_complaint=商品破损/丢失)"
+    - bot: "已收到您反馈的 lgtab7be4f5264549cd 的 商品破损/丢失 问题，我们会尽快处理"
+
+  - test_case: w2AFQl877sd8PN31AAAZ
+    steps:
+    - user: "我要投诉"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ordf789673f6c194738)"
+    - bot: "- **订单ID**：ordf789673f6c194738\n  - 冷冻牛排套餐 × 1\n- **物流ID**：lgt77b8bed913934c45\n- **物流信息**\n  - 2026-01-13 23:31:38 黑龙江省佳木斯市同江市 已揽收\n  - 2026-01-13 23:36:51 离开 黑龙江省佳木斯市同江市，发往 湖北省襄阳市\n  - 2026-01-14 00:05:02 到达 湖北省襄阳市\n  - 2026-01-14 00:58:00 离开 湖北省襄阳市，发往 黑龙江省鹤岗市\n  - 2026-01-14 04:10:59 到达 黑龙江省鹤岗市工农区\n  - 2026-01-14 04:29:59 黑龙江省鹤岗市工农区潜江路L座 刘小红15133524877 派送中\n  - 2026-01-14 06:53:26 黑龙江省鹤岗市工农区潜江路L座 已签收"
+    - bot: "请选择要反馈的问题"
+    - user: "/SetSlots(logistics_complaint=other)"
+    - utter: utter_ask_other_logistics_complaint
+    - user: "我不喜欢这个商品"
+    - bot: "已收到您反馈的 lgt77b8bed913934c45 的 我不喜欢这个商品 问题，我们会尽快处理"
+
+  - test_case: 6EBZq9q6zIXHIaGqAAAb
+    steps:
+    - user: "我要投诉"
+    - bot: "你你有多笔订单，请选择："
+    - user: "/SetSlots(order_id=ord3bb9bf584ce74199)"
+    - bot: "- **订单ID**：ord3bb9bf584ce74199\n  - 卸妆水 × 1\n  - 书桌 × 1\n- **物流ID**：lgt181afa7b8fd24c5e\n- **物流信息**\n  - 2026-01-03 21:41:13 内蒙古自治区呼伦贝尔市额尔古纳市 已揽收\n  - 2026-01-03 22:15:42 离开 内蒙古自治区呼伦贝尔市额尔古纳市，发往 四川省资阳市\n  - 2026-01-04 02:43:20 到达 四川省资阳市\n  - 2026-01-04 03:10:18 离开 四川省资阳市，发往 黑龙江省鹤岗市\n  - 2026-01-04 03:20:37 到达 黑龙江省鹤岗市工农区\n  - 2026-01-04 04:03:08 黑龙江省鹤岗市工农区潜江路L座 戴燕13902404413 派送中\n  - 2026-01-04 06:42:45 黑龙江省鹤岗市工农区潜江路L座 已签收"
+    - bot: "请选择要反馈的问题"
+    - user: "/SetSlots(logistics_complaint=false)"

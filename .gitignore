@@ -1,0 +1,29 @@
+# Rasa 核心缓存/日志/模型（占空间主要来源）
+/.rasa/
+# Python 编译文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+# Python 虚拟环境（绝对不要提交，体积超大）
+venv/
+env/
+.venv/
+.env/
+# 系统/编辑器缓存
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+# 日志/临时文件
+*.log
+*.tmp
+*.bak
+/output/
+/models/
+# 数据/压缩包（非必要勿提交）
+*.zip
+*.tar.gz
+*.rar
+data/raw/

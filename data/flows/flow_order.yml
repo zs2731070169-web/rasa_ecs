@@ -1,0 +1,101 @@
+flows:
+  # 用户切换
+  switch_user_id:
+    name: 用户切换
+    description: 用户切换
+    persisted_slots:
+      - user_id
+    steps:
+      - collect: user_id
+        description: 用户的id
+
+  # 查询订单详情和售后情况
+  query_order_detail:
+    name: 查询订单详情和售后情况
+    description: 查询订单详情和售后情况
+    steps:
+      - set_slots:
+          - query_order_type: completed # 订单查询类型为已完成
+      - collect: order_id # 获取订单的id
+        description: 订单的id
+        next:
+          - if: slots.order_id != 'false'
+            then:
+              - action: action_query_order_detail # 查询订单详情和售后情况
+                next: END
+          - else: END
+
+  # 修改收货人信息
+  modify_order_receiver_info:
+    name: 修改订单的收货人信息
+    description: 修改订单的收货人信息
+    steps:
+      - set_slots:
+          - query_order_type: pending_ship_payment
+      - collect: order_id
+        next:
+          - if: slots.order_id != 'false'
+            then: get_order_detail
+          - else: END
+      - id: get_order_detail
+        action: action_query_order_detail
+      - collect: receive_id # 获取收货地址，并进行收获地址修改操作
+        next:
+          - if: slots.receive_id == 'false' # 取消修改
+            then: END
+          - if: slots.receive_id == 'modify' # 修改并新增地址信息
+            then: select_modify_content
+          - else: confirm_receive_info # 如果是选择的已有地址，就直接跳到更新信息确认流程
+      - id: select_modify_content
+        collect: modify_content
+        ask_before_filling: true # 清空槽位重新填充
+        next:
+          - if: slots.modify_content == '收货人姓名' # 修改姓名
+            then:
+              - collect: receiver_name
+                description: 修改姓名
+                ask_before_filling: true # 在填表单之前询问是否确认修改
+                next: confirm_modify_continue
+          - if: slots.modify_content == '收货人电话' # 修改电话
+            then:
+              - collect: receiver_phone
+                description: 修改电话
+                ask_before_filling: true
+                next: confirm_modify_continue
+          - if: slots.modify_content == '收货地址' # 修改地址
+            then:
+              - collect: receive_province
+                description: 修改省份
+                ask_before_filling: true
+              - collect: receive_city
+                description: 修改城市
+                ask_before_filling: true
+              - collect: receive_district
+                description: 修改地区
+                ask_before_filling: true
+              - collect: receive_street_address
+                description: 修改街道地址
+                ask_before_filling: true
+                next: confirm_modify_continue
+          - if: slots.receive_id == 'modified' # 如果第一次或之前已经修改过，但现在点击了取消修改，就直接跳到更新信息确认流程
+            then: confirm_receive_info
+          - else: END # 第一次还没修改就取消，直接结束流程
+      - id: confirm_modify_continue # 询问是否继续修改
+        collect: if_modify_continue
+        ask_before_filling: true
+        next:
+          - if: slots.if_modify_continue # 如果继续修改就修改modify_content状态，并跳转到select_modify_content再次修改用户收货信息
+            then:
+              - set_slots:
+                  - receive_id: modified
+                next: select_modify_content
+          - else: confirm_receive_info # 否则就确认修改信息
+      - id: confirm_receive_info
+        collect: set_receive_info # 在填表单之前询问是否确认修改
+        ask_before_filling: true
+        next:
+          - if: slots.set_receive_info
+            then:
+              - action: action_ask_set_receive_info # 更新地址
+                next: END
+          - else: END # 如果取消就直接结束

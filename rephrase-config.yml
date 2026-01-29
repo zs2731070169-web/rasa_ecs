@@ -1,0 +1,7 @@
+#prompt_template: ./prompt_template/default_rephrase_prompt_template.jina2 # 使用rasa内置用于生成重述的默认模板
+#llm:
+#  provider: self-hosted
+#  model: qwen3-32b
+#  api_base: ${QWEN_BASE_URL}
+#  api_key: ${QWEN_API_KEY}
+#  enable_thinking: false # 使用quwen要禁用思维链

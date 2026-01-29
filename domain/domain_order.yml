@@ -1,0 +1,129 @@
+version: "3.1"
+
+slots:
+
+  # 用户id
+  user_id:
+    type: text
+    initial_value: "1003" # 设置初始值
+    mappings:
+      - type: from_llm
+
+  # 是什么类型的业务去查询订单信息
+  query_order_type:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 订单id，根据订单id去执行获取订单id操作
+  order_id:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 接收人修改信息操作: 修改并新增地址信息、选择的已有地址、取消修改
+  receive_id:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 修改内容选择：名称、电话、地址、取消修改
+  modify_content:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 是否继续修改
+  if_modify_continue:
+    type: bool
+    mappings:
+      - type: controlled
+
+  # 是否保存收货地址
+  set_receive_info:
+    type: bool
+    mappings:
+      - type: controlled
+
+  # 收货人姓名
+  receiver_name:
+    type: text
+    mappings:
+      - type: from_llm
+
+  # 收货人电话
+  receiver_phone:
+    type: text
+    mappings:
+      - type: from_llm
+
+  # 收货人地址- 省
+  receive_province:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 收货人地址- 市
+  receive_city:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 收货人地址- 区
+  receive_district:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 收货人地址- 街道地址
+  receive_street_address:
+    type: text
+    mappings:
+      - type: from_llm
+
+responses:
+  utter_ask_user_id:
+    - text: "请输入用户id"
+
+  # 询问修改内容选择
+  utter_ask_modify_content:
+    - text: "请选择修改内容"
+      buttons:
+        - title: "收货人姓名"
+          payload: "/SetSlots(modify_content=收货人姓名)"
+        - title: "收货人电话"
+          payload: "/SetSlots(modify_content=收货人电话)"
+        - title: "收货地址"
+          payload: "/SetSlots(modify_content=收货地址)"
+        - title: "取消"
+          payload: "/SetSlots(modify_content=false)"
+
+  # 询问获取收货人姓名
+  utter_ask_receiver_name:
+    - text: "请输入收货人姓名"
+
+  # 询问获取收货人电话
+  utter_ask_receiver_phone:
+    - text: "请输入收货人电话"
+
+  # 询问获取收货人街道地址
+  utter_ask_receive_street_address:
+    - text: "请输入收货人街道地址"
+
+  # 询问是否继续修改
+  utter_ask_if_modify_continue:
+    - text: "是否继续修改收货人信息？"
+      buttons:
+        - title: "是"
+          payload: "/SetSlots(if_modify_continue=true)"
+        - title: "否"
+          payload: "/SetSlots(if_modify_continue=false)"
+
+actions:
+  - action_ask_order_id # 获取订单id，如果查询失败，返回null填充到order_id
+  - action_query_order_detail # 查询订单信息
+  - action_ask_receive_id # 获取收货地址，并进行收获地址修改操作
+  - action_ask_receive_province # 获取收货人地址- 省
+  - action_ask_receive_city # 获取收货人地址- 市
+  - action_ask_receive_district # 获取收货人地址- 区
+  - action_ask_set_receive_info # 在填表单之前询问是否确认修改，并进行更新信息的保存

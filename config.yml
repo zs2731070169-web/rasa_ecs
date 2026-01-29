@@ -1,0 +1,21 @@
+recipe: default.v1
+language: zh # 语言
+assistant_id: transfer_bot # 对话机器人ID
+pipeline:
+#  - name: CompactLLMCommandGenerator # 基于LLM的命令生成器，获取对话信息并生成命令
+  - name: SearchReadyLLMCommandGenerator # 使用CompactLLMCommandGenerator的增强版，支持检索
+    llm:
+#      model_group: qwen3-32b # 配置要使用的llm，用于命令生成模型
+      model_group: Qwen3-8B-sft-rasa
+    flow_retrieval:
+      active: false # 禁用流检索（由于现在的大模型上下文窗口很大，所以通常是关闭的），当为false的时候，全部的flows都会给到大模型，如果是true，只会挑选前10个最相关的flows，避免模型上下文过大
+
+policies:
+  - name: FlowPolicy # 执行正常业务工作流策略
+  - name: EnterpriseSearchPolicy # 执行检索策略
+    llm:
+      model_group: Qwen3-8B-sft-rasa
+    embeddings:
+      model_group: embedding_models
+    vector_store:
+      type: "addons.retrieval.GraphRAG" # 和自定义retrieval.py路径一致

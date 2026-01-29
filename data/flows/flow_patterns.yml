@@ -1,0 +1,21 @@
+flows:
+
+  # 修复偏离任务对话流程
+  pattern_chitchat:
+    description: 用于修复偏离主题的互动，而不会打断主要对话的修复流程
+    name: pattern chitchat
+    steps:
+      - action: utter_chitchat_response
+
+  # 修复LLM无法生成工作流执行命令的场景
+  pattern_cannot_handle:
+    description: 处理LLM命令生成失败场景的对话修复流程
+    name: pattern cannot handle
+    steps:
+      - action: utter_cannot_handle
+
+  pattern_search:
+    description: 处理基于知识库的查询和请求
+    name: pattern search
+    steps:
+      - action: action_trigger_search # 固定行为，执行知识检索的时候触发

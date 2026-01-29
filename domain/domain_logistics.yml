@@ -1,0 +1,31 @@
+version: "3.1"
+
+slots:
+  # 物流id
+  logistics_id:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 物流投诉
+  logistics_complaint:
+    type: text
+    mappings:
+      - type: controlled
+
+  # 其他物流投诉
+  other_logistics_complaint:
+    type: text
+    mappings:
+      - type: from_llm
+
+responses:
+  # 返回其他物流投诉的提示到界面，等待收集用户的其他投诉
+  utter_ask_other_logistics_complaint:
+    - text: "请详细描述 {logistics_id} 遇到的问题"
+
+actions:
+  - action_query_logistics_company # 查询快递公司列表
+  - action_query_logistics_info # 查询物流信息
+  - action_ask_logistics_complaint # 获取物流投诉并返回到界面
+  - action_record_logistics_complaint # 保存投诉

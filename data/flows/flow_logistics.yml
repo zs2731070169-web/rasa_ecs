@@ -1,0 +1,51 @@
+flows:
+  # 查询物流公司
+  query_logistics_company:
+    name: 查询物流公司
+    description: 查询物流公司
+    steps:
+      - action: action_query_logistics_company
+
+  # 查询物流信息
+  query_shipping_order_logistics:
+    name: 查询物流信息
+    description: 查询物流信息
+    steps:
+      - set_slots:
+          - query_order_type: shipped # 设置订单查询类型为已发货 shipped
+      - collect: order_id # 查询订单信息
+        next:
+          - if: slots.order_id != 'false' # 判断订单是否存在
+            then:
+              - action: action_query_logistics_info # 查询物流信息
+                next: END
+          - else: END
+
+  # 物流投诉
+  logistics_complaint:
+    name: 物流投诉
+    description: 物流投诉
+    steps:
+      - set_slots:
+          - query_order_type: shipped_delivered # 设置订单查询类型为已发货和已签收 shipped_delivered
+      - collect: order_id # 查询订单id
+        next:
+          - if: slots.order_id != 'false' # 判断订单是否存在
+            then: query_logistics_info
+          - else: END
+      - id: query_logistics_info
+        action: action_query_logistics_info # 查询物流信息
+      - collect: logistics_complaint # 获取物流投诉
+        next:
+          - if: slots.logistics_complaint = 'other' # 其他投诉
+            then:
+              - collect: other_logistics_complaint
+                description: 收集用户其他物流投诉
+                force_slot_filling: true # 忽略其他命令，直到slot收集完成
+              - action: action_record_logistics_complaint
+                next: END
+          - if: slots.logistics_complaint != 'false' # 固定选项投诉
+            then:
+              - action: action_record_logistics_complaint
+                next: END
+          - else: END # 取消投诉
