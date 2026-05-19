@@ -43,21 +43,10 @@ embed_model = SentenceTransformer("../../models/bge-base-zh-v1.5")
 
 def vector_indexing(driver, label, property="name"):
     """创建向量索引，并添加嵌入向量"""
-
-    # 创建向量索引
-    create_vector_index(
-        driver,
-        name=f"{label.lower()}_vector",
-        label=label,
-        embedding_property="embedding",
-        dimensions=vector_dim,
-        similarity_fn="cosine",
-    )
-
     # 查询 embedding 为 null 的节点，获取 elementId 和 指定属性
     record_list = driver.execute_query(
         f"""match (n:{label}) where n.embedding is null
-  return elementId(n) as id, n.{property} as text""",
+        return elementId(n) as id, n.{property} as text""",
     ).records
     record_tuple_list = [(r["id"], r["text"]) for r in record_list]
     if not record_tuple_list:
@@ -82,23 +71,25 @@ def vector_indexing(driver, label, property="name"):
         embeddings=embeddings,
     )
 
+    # 创建向量索引
+    create_vector_index(
+        driver,
+        name=f"{label.lower()}_vector",
+        label=label,
+        embedding_property="embedding",
+        dimensions=vector_dim,
+        similarity_fn="cosine",
+    )
+
 
 # --------- 创建全文索引 ---------
 def fulltext_indexing(driver, label, property="name"):
     """创建全文索引，并添加节点属性"""
-
-    # 创建全文索引
-    create_fulltext_index(
-        driver,
-        name=f"{label.lower()}_fulltext",
-        label=label,
-        node_properties=["fulltext"],
-    )
-
     # 查询 fulltext 为 null 的节点，获取 elementId 和 指定属性
     record_list = driver.execute_query(
         f"""match (n:{label}) where n.fulltext is null
-  return elementId(n) as id, n.{property} as text""",
+            return elementId(n) as id, n.{property} as text
+        """
     ).records
     record_tuple_list = [(r["id"], r["text"]) for r in record_list]
     if not record_tuple_list:
@@ -144,6 +135,13 @@ def fulltext_indexing(driver, label, property="name"):
             {"rows": batch_rows},
         )
 
+    # 创建全文索引
+    create_fulltext_index(
+        driver,
+        name=f"{label.lower()}_fulltext",
+        label=label,
+        node_properties=["fulltext"],
+    )
 
 if __name__ == "__main__":
     neo4j_url = "neo4j://127.0.0.1"
